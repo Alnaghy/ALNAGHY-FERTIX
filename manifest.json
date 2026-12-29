@@ -1,0 +1,10 @@
+{
+  "name": "Alnaghy Fertix",
+  "short_name": "Alnaghy.F",
+  "start_url": "/ALNAGHY-FERTIX/",
+  "display": "standalone",
+  "background_color": "#f3f5f0",
+  "theme_color": "#1f6b46",
+  "description": "تطبيق تسميد المزرعة",
+  "icons": []
+}
