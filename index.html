@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6b46">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تسميد المزرعة">
+<meta name="format-detection" content="telephone=no">
+<title>تسميد المزرعة — مزرعة لينا 5</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6b46'/%3E%3Cpath d='M32 50V26' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 34c0-9 6-15 16-17-1 10-7 16-16 17z' fill='%23fff'/%3E%3Cpath d='M32 40c0-7-5-12-13-14 1 8 6 13 13 14z' fill='%23d9ecdf'/%3E%3C/svg%3E">
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  background: #f3f5f0; color: #17211b; font-size: 17px; line-height: 1.55;
+  padding-bottom: 84px; -webkit-text-size-adjust: 100%;
+}
+:root {
+  --green: #1f6b46; --green-d: #175135; --green-l: #e6f0e9; --line: #dde4da;
+  --muted: #6c7a70; --card: #fff; --amber: #a86400; --amber-l: #fdf3e2; --red: #b3261e; --red-l: #fdeceb;
+}
+.num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.muted { color: var(--muted); }
+.small { font-size: 13.5px; }
+.tiny { font-size: 12px; }
+b, strong { font-weight: 700; }
+
+header.top {
+  position: sticky; top: 0; z-index: 30; background: var(--green); color: #fff;
+  padding: 10px 14px; display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.12);
+}
+header.top .t1 { font-weight: 700; font-size: 18px; line-height: 1.2; }
+header.top .t2 { font-size: 12.5px; opacity: .85; }
+header.top .sp { flex: 1; }
+header.top .chip-period {
+  background: rgba(255,255,255,.16); border-radius: 999px; padding: 5px 11px;
+  font-size: 12.5px; white-space: nowrap;
+}
+main { max-width: 760px; margin: 0 auto; padding: 12px 12px 20px; }
+
+.card { background: var(--card); border-radius: 16px; padding: 12px; box-shadow: 0 1px 3px rgba(23,33,27,.07); margin-bottom: 12px; }
+.card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.card-h .h { font-weight: 700; font-size: 17px; }
+.card-h .s { font-size: 12.5px; color: var(--muted); }
+
+.field { display: block; margin-bottom: 10px; }
+.field > label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+select, input[type=number], input[type=text] {
+  width: 100%; font: inherit; font-size: 17px; padding: 11px 12px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: #fff; color: inherit; appearance: none;
+}
+select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236c7a70' stroke-width='2' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 14px center; padding-left: 34px; }
+select:focus, input:focus { outline: 2px solid #9dc6ae; border-color: var(--green); }
+
+.seg { display: flex; gap: 6px; background: #e9eee6; padding: 4px; border-radius: 13px; }
+.seg button {
+  flex: 1; border: 0; background: transparent; font: inherit; font-size: 14.5px; padding: 10px 4px;
+  border-radius: 10px; color: #3d4a41; min-height: 44px;
+}
+.seg button.on { background: #fff; color: var(--green-d); font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 48px; padding: 0 16px; border-radius: 13px; border: 1.5px solid var(--line);
+  background: #fff; font: inherit; font-size: 16px; color: inherit; font-weight: 600;
+}
+.btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+.btn.wide { width: 100%; }
+.btn:active { transform: scale(.99); }
+
+.fgrid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 5px; }
+.fgrid .fcell:last-child:nth-child(odd) { grid-column: span 2; }
+.fcell { background: #f6f8f4; border-radius: 10px; padding: 5px 7px 6px; display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.fcell .fl { font-size: 11px; color: var(--muted); white-space: nowrap; line-height: 1.35; }
+.fcell .fv { font-size: 14px; font-weight: 700; line-height: 1.35; }
+.fcell .fr { font-size: 9.5px; color: #9aa8a0; line-height: 1.2; }
+.fcell.big { background: var(--green-l); }
+.fcell.big .fv { font-size: 15px; color: var(--green-d); }
+@media (max-width: 340px) { .fcell .fv { font-size: 13px; } .fcell .fl { font-size: 10.5px; } }
+.zero { color: #a9b3ac; font-weight: 500; }
+
+.total-card { background: linear-gradient(180deg,#ffffff,#f2f7f2); border: 1px solid #d9e7dd; }
+.total-card .grand { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+.total-card .grand .v { font-size: 24px; font-weight: 800; color: var(--green-d); }
+
+.stage { background: #fff; border-radius: 16px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(23,33,27,.07); overflow: hidden; }
+.stage-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; background: #eef3ea; }
+.stage-h .n { font-weight: 700; }
+.stage-h .m { font-size: 12.5px; color: var(--muted); }
+.stage-body { padding: 10px 12px 12px; }
+.stage-tot { margin-bottom: 10px; }
+
+.dev { border-top: 1px solid #eef1ec; padding: 9px 0; }
+.dev:first-of-type { border-top: 0; }
+.dev-h { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 6px; }
+.dev-h .dn { font-weight: 700; font-size: 16px; }
+.chip { font-size: 12px; background: #f0f4ee; color: #41503f; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.chip.warn { background: var(--amber-l); color: var(--amber); }
+.chip.bad { background: var(--red-l); color: var(--red); }
+.chip.ok { background: var(--green-l); color: var(--green-d); }
+
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; border: 1px solid var(--line); }
+table.matrix { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 11.5px; }
+table.matrix.tight { font-size: 11px; table-layout: fixed; }
+table.matrix.tight th { font-size: 10px; padding: 6px 2px; }
+table.matrix.tight td { padding: 5px 2px; }
+table.matrix.tight th.first, table.matrix.tight td.first { width: 58px; }
+
+table.matrix th, table.matrix td { padding: 6px 5px; text-align: center; white-space: nowrap; border-bottom: 1px solid #eef1ec; }
+table.matrix th { background: #eef3ea; font-weight: 700; font-size: 12px; position: sticky; top: 0; }
+table.matrix th.first, table.matrix td.first { position: sticky; right: 0; background: #fff; text-align: right; font-weight: 600; box-shadow: -1px 0 0 var(--line); white-space: nowrap; }
+table.matrix th.first { background: #eef3ea; }
+table.matrix tr.stage-row td { background: #f7f9f4; font-weight: 700; text-align: right; }
+table.matrix tr.tot td { background: var(--green-l); font-weight: 700; }
+table.matrix td.n { font-variant-numeric: tabular-nums; direction: ltr; }
+
+table.plain { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.plain th, table.plain td { padding: 8px 6px; border-bottom: 1px solid #eef1ec; text-align: right; }
+table.plain th { background: #f4f7f2; font-size: 12.5px; color: #48564c; }
+table.plain td.n { text-align: left; direction: ltr; font-variant-numeric: tabular-nums; }
+
+details.dev2 { background: #fff; border-radius: 14px; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(23,33,27,.06); }
+details.dev2 > summary { list-style: none; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+details.dev2 > summary::-webkit-details-marker { display: none; }
+details.dev2 .s1 { font-weight: 700; font-size: 16px; }
+details.dev2 .s2 { font-size: 12.5px; color: var(--muted); grid-column: 1; }
+details.dev2 .s3 { grid-row: 1 / span 2; grid-column: 2; text-align: left; font-weight: 700; color: var(--green-d); }
+details.dev2 .body { padding: 0 12px 12px; }
+.sub-h { font-size: 12.5px; color: var(--muted); margin: 10px 0 5px; }
+
+.notes { list-style: none; padding: 0; margin: 0; }
+.notes li { padding: 9px 11px; border-radius: 11px; margin-bottom: 7px; font-size: 14px; }
+.notes li.info { background: #f4f7f2; border-right: 3px solid #b9c9bd; }
+.notes li.bad { background: var(--red-l); border-right: 3px solid var(--red); color: #7d1a15; }
+
+.banner { border-radius: 13px; padding: 11px 13px; font-size: 14px; margin-bottom: 10px; }
+.banner.ok { background: var(--green-l); color: var(--green-d); }
+.banner.warn { background: var(--amber-l); color: var(--amber); }
+.banner.bad { background: var(--red-l); color: var(--red); }
+
+nav.tabbar {
+  position: fixed; bottom: 0; right: 0; left: 0; z-index: 40; background: #fff;
+  border-top: 1px solid var(--line); display: flex; padding: 6px 2px 8px;
+  box-shadow: 0 -2px 12px rgba(23,33,27,.06);
+}
+nav.tabbar button {
+  flex: 1; border: 0; background: none; font: inherit; font-size: 10.5px; color: #7b8880;
+  display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; min-height: 52px;
+}
+nav.tabbar button .ic { display: block; height: 21px; }
+nav.tabbar svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+nav.tabbar button.on { color: var(--green-d); font-weight: 700; }
+
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; min-width: 0; }
+.spacer { height: 8px; }
+.hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.hr { height: 1px; background: var(--line); margin: 12px 0; }
+.kv { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0f3ee; font-size: 14.5px; }
+.kv:last-child { border-bottom: 0; }
+.kv .k { color: var(--muted); }
+.kv .v { font-weight: 600; }
+.pill { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px; background: #eef3ea; color: #41503f; }
+.center { text-align: center; }
+.mt8 { margin-top: 8px; } .mt12 { margin-top: 12px; } .mb0 { margin-bottom: 0; }
+.selrow { display: flex; gap: 8px; align-items: flex-end; }
+.selrow .field { flex: 1; margin-bottom: 0; }
+input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); }
+.split-row { display: grid; grid-template-columns: 1fr 90px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #f0f3ee; }
+.split-row .nm { font-size: 14.5px; }
+.split-row input { padding: 8px 10px; font-size: 15px; text-align: center; direction: ltr; }
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <div class="t1">تسميد المزرعة</div>
+    <div class="t2">مزرعة لينا 5 زراعة</div>
+  </div>
+  <div class="sp"></div>
+  <div class="chip-period" id="hchip">—</div>
+</header>
+<main id="view"></main>
+<nav class="tabbar">
+  <button data-act="tab" data-tab="home"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10.5V20h12v-9.5"/></svg></span>الرئيسية</button>
+  <button data-act="tab" data-tab="devices"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>الأجهزة</button>
+  <button data-act="tab" data-tab="crops"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v-7"/><path d="M12 13c0-4 3-7 8-8-1 5-4 8-8 8z"/><path d="M12 15c0-3-2-5-6-6 1 4 3 6 6 6z"/></svg></span>الأصناف</button>
+  <button data-act="tab" data-tab="ask"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.1 1-1.1 1.8v.4"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></svg></span>الأسئلة</button>
+  <button data-act="tab" data-tab="map"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5l5-5"/><path d="M10.6 6.9l1.6-1.6a3.4 3.4 0 0 1 4.8 4.8l-1.6 1.6"/><path d="M13.4 17.1l-1.6 1.6a3.4 3.4 0 0 1-4.8-4.8l1.6-1.6"/></svg></span>الربط</button>
+  <button data-act="tab" data-tab="data"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v10"/><path d="M8 9.5l4 4 4-4"/><path d="M4.5 16v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg></span>البيانات</button>
+</nav>
+<script>
+var C = (function () {
+/* ===== CORE START ===== */
+var FERTS = [
+  { name: 'نترات نشادر', short: 'نشادر' },
+  { name: 'نترات كالسيوم', short: 'كالسيوم' },
+  { name: 'سلفات بوتاسيوم', short: 'بوتاسيوم' },
+  { name: 'سلفات ماغنسيوم', short: 'ماغنسيوم' },
+  { name: 'ماب', short: 'ماب' },
+  { name: 'حامض نيتريك', short: 'نيتريك' },
+  { name: 'هيوميك', short: 'هيوميك' }
+];
+var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+var MONTH_KEYS = ['يناير', 'فبراير', 'مارس', 'ابريل', 'مايو', 'يونيو', 'يوليو', 'اغسطس', 'سبتمبر', 'اكتوبر', 'نوفمبر', 'ديسمبر'];
+
+function normText(s) {
+  if (s === null || s === undefined) return '';
+  s = String(s).replace(/\u0640/g, '').replace(/[\u064B-\u0652]/g, '');
+  s = s.replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+  return s.replace(/\s+/g, ' ').trim();
+}
+function normKey(s) {
+  return normText(s).replace(/[\s_\-+.,:،؛()\/\\|'"#*]+/g, '');
+}
+function monthIndex(v) {
+  var n = normText(v);
+  for (var i = 0; i < 12; i++) if (n === MONTH_KEYS[i]) return i;
+  return -1;
+}
+function fertIndex(v) {
+  var n = normText(v);
+  if (!n) return -1;
+  if (n.indexOf('نشادر') >= 0) return 0;
+  if (n.indexOf('كالسيوم') >= 0) return 1;
+  if (n.indexOf('بوتاسيوم') >= 0) return 2;
+  if (n.indexOf('ماغنسيوم') >= 0 || n.indexOf('مغنسيوم') >= 0) return 3;
+  if (n.indexOf('ماب') >= 0) return 4;
+  if (n.indexOf('نيتريك') >= 0) return 5;
+  if (n.indexOf('هيوميك') >= 0) return 6;
+  return -1;
+}
+function tidyStage(s) {
+  var n = normKey(s);
+  var fix = {
+    'المرحلهالاولي': 'المرحلة الأولى', 'المرحلهالاولى': 'المرحلة الأولى',
+    'المرحلهالثانيه': 'المرحلة الثانية', 'المرحلهالثالثه': 'المرحلة الثالثة',
+    'المرحلهالرابعه': 'المرحلة الرابعة', 'المرحلهالخامسه': 'المرحلة الخامسة',
+    'المرحلهالسادسه': 'المرحلة السادسة'
+  };
+  if (fix[n]) return fix[n];
+  return String(s).replace(/\s+/g, ' ').trim();
+}
+function stageOrder(s) {
+  var t = normText(s);
+  var d = t.match(/\d+/);
+  if (d) return parseInt(d[0], 10);
+  if (t.indexOf('اول') >= 0) return 1;
+  if (t.indexOf('ثان') >= 0) return 2;
+  if (t.indexOf('ثالث') >= 0) return 3;
+  if (t.indexOf('رابع') >= 0) return 4;
+  if (t.indexOf('خامس') >= 0) return 5;
+  if (t.indexOf('سادس') >= 0) return 6;
+  return 50;
+}
+
+/* ---------- XML / ZIP helpers ---------- */
+function decodeXml(s) {
+  return String(s).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'").replace(/&#x([0-9a-fA-F]+);/g, function (m, h) { return String.fromCodePoint(parseInt(h, 16)); })
+    .replace(/&#(\d+);/g, function (m, d) { return String.fromCodePoint(parseInt(d, 10)); })
+    .replace(/&amp;/g, '&');
+}
+function xmlAttr(s, name) {
+  var re = new RegExp('(?:^|\\s)' + name.replace(/[:.]/g, '\\$&') + '="([^"]*)"');
+  var m = re.exec(s);
+  return m ? decodeXml(m[1]) : null;
+}
+function collectText(inner) {
+  var out = '', re = /<t\b[^>]*>([\s\S]*?)<\/t>/g, m;
+  while ((m = re.exec(inner))) out += decodeXml(m[1]);
+  if (!out) {
+    var m2 = /<t\b[^>]*\/>/.exec(inner);
+    if (m2) out = '';
+  }
+  return out;
+}
+function refPos(ref) {
+  var m = /^([A-Z]+)(\d+)$/.exec(ref);
+  if (!m) return null;
+  var col = 0;
+  for (var i = 0; i < m[1].length; i++) col = col * 26 + (m[1].charCodeAt(i) - 64);
+  return { r: parseInt(m[2], 10), c: col };
+}
+function parseSheetXml(xml, shared) {
+  var cells = new Map(), maxRow = 0, maxCol = 0;
+  var re = /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g, m;
+  while ((m = re.exec(xml))) {
+    var attrs = m[1] || '', inner = m[2] || '';
+    var ref = xmlAttr(attrs, 'r');
+    if (!ref) continue;
+    var pos = refPos(ref);
+    if (!pos) continue;
+    var t = xmlAttr(attrs, 't') || 'n', val = null;
+    if (t === 'inlineStr') {
+      val = collectText(inner);
+    } else {
+      var vm = /<v[^>]*>([\s\S]*?)<\/v>/.exec(inner);
+      var raw = vm ? decodeXml(vm[1]) : collectText(inner);
+      if (raw === null || raw === undefined || raw === '') continue;
+      if (t === 's') val = shared[Number(raw)];
+      else if (t === 'str') val = raw;
+      else if (t === 'b') val = raw === '1';
+      else {
+        var num = Number(raw);
+        val = isFinite(num) ? num : raw;
+      }
+    }
+    if (val === null || val === undefined || val === '') continue;
+    cells.set(pos.r + ',' + pos.c, val);
+    if (pos.r > maxRow) maxRow = pos.r;
+    if (pos.c > maxCol) maxCol = pos.c;
+  }
+  return {
+    cells: cells, maxRow: maxRow, maxCol: maxCol,
+    get: function (r, c) { return cells.get(r + ',' + c); }
+  };
+}
+function parseSharedStrings(xml) {
+  var out = [], re = /<si\b[^>]*>([\s\S]*?)<\/si>/g, m;
+  while ((m = re.exec(xml))) out.push(collectText(m[1]));
+  return out;
+}
+async function inflateRaw(u8) {
+  if (typeof DecompressionStream === 'undefined') throw new Error('المتصفح لا يدعم فك ضغط ملفات Excel. استخدم Chrome حديث.');
+  var stream = new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function unzip(bytes) {
+  var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  var eocd = -1, stop = Math.max(0, bytes.length - 66000);
+  for (var i = bytes.length - 22; i >= stop; i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('الملف ليس ملف Excel بصيغة xlsx (ZIP غير صالح)');
+  var count = dv.getUint16(eocd + 10, true);
+  var off = dv.getUint32(eocd + 16, true);
+  var files = {}, dec = new TextDecoder('utf-8');
+  for (var n = 0; n < count; n++) {
+    if (off + 46 > bytes.length || dv.getUint32(off, true) !== 0x02014b50) break;
+    var method = dv.getUint16(off + 10, true);
+    var csize = dv.getUint32(off + 20, true);
+    var nameLen = dv.getUint16(off + 28, true);
+    var extraLen = dv.getUint16(off + 30, true);
+    var commentLen = dv.getUint16(off + 32, true);
+    var localOff = dv.getUint32(off + 42, true);
+    var name = dec.decode(bytes.subarray(off + 46, off + 46 + nameLen));
+    var lnameLen = dv.getUint16(localOff + 26, true);
+    var lextraLen = dv.getUint16(localOff + 28, true);
+    var dataStart = localOff + 30 + lnameLen + lextraLen;
+    files[name] = { method: method, data: bytes.subarray(dataStart, dataStart + csize) };
+    off += 46 + nameLen + extraLen + commentLen;
+  }
+  return files;
+}
+async function readXlsx(bytes) {
+  var files = await unzip(bytes);
+  var dec = new TextDecoder('utf-8');
+  var cache = {};
+  async function text(name) {
+    if (cache[name] !== undefined) return cache[name];
+    var f = files[name];
+    if (!f) { cache[name] = null; return null; }
+    var data = f.method === 0 ? f.data : await inflateRaw(f.data);
+    var s = dec.decode(data);
+    cache[name] = s;
+    return s;
+  }
+  var wbXml = await text('xl/workbook.xml');
+  if (!wbXml) throw new Error('الملف ليس ملف Excel بصيغة xlsx');
+  var shared = [];
+  var ssXml = await text('xl/sharedStrings.xml');
+  if (ssXml) shared = parseSharedStrings(ssXml);
+  var relsXml = (await text('xl/_rels/workbook.xml.rels')) || '';
+  var rels = {}, rm;
+  var relRe = /<Relationship\b([^>]*?)\/?>/g;
+  while ((rm = relRe.exec(relsXml))) {
+    var id = xmlAttr(rm[1], 'Id'), target = xmlAttr(rm[1], 'Target');
+    if (id && target) rels[id] = target.replace(/^\.?\//, '');
+  }
+  var sheets = [], sm;
+  var sheetRe = /<sheet\b([^>]*?)\/?>/g;
+  while ((sm = sheetRe.exec(wbXml))) {
+    var name = xmlAttr(sm[1], 'name') || '';
+    var rid = xmlAttr(sm[1], 'r:id') || xmlAttr(sm[1], 'id');
+    var tgt = rels[rid];
+    if (!tgt) continue;
+    var path = /^xl\//.test(tgt) ? tgt : 'xl/' + tgt;
+    var xml = await text(path);
+    if (!xml) continue;
+    sheets.push({ name: name, sheet: parseSheetXml(xml, shared) });
+  }
+  return sheets;
+}
+
+/* ---------- parsers ---------- */
+function parseFertilizationSheet(sheet) {
+  var warnings = [], programs = [], seen = {};
+  for (var r = 1; r <= sheet.maxRow; r++) {
+    for (var c = 1; c <= sheet.maxCol; c++) {
+      var v = sheet.get(r, c);
+      if (typeof v !== 'string' || normText(v) !== 'الشهر') continue;
+      var title = null;
+      for (var rr = r - 1; rr >= Math.max(1, r - 3); rr--) {
+        var tv = sheet.get(rr, c);
+        if (typeof tv === 'string' && normText(tv) && normText(tv) !== 'الشهر') { title = String(tv); break; }
+      }
+      var name = title ? title.replace(/\s+/g, ' ').trim() : '';
+      name = name.replace(/^(اجمالي|إجمالي|اجمالى)\s*التسميد\s*لصنف\s*/, '').trim();
+      if (!name) name = 'صنف ' + (programs.length + 1);
+      var colFor = {}, found = 0;
+      for (var cc = c + 1; cc <= c + 10; cc++) {
+        var hv = sheet.get(r, cc);
+        if (typeof hv !== 'string') break;
+        var fi = fertIndex(hv);
+        if (fi < 0) { warnings.push('عمود غير معروف في جدول "' + name + '": ' + hv); continue; }
+        colFor[fi] = cc; found++;
+      }
+      if (found < 7) warnings.push('جدول "' + name + '" فيه ' + found + ' أعمدة أسمدة بدل 7');
+      var months = [], m;
+      for (m = 0; m < 12; m++) months.push([0, 0, 0, 0, 0, 0, 0]);
+      var filled = {}, got = 0;
+      for (var mr = r + 1; mr <= r + 20; mr++) {
+        var mv = sheet.get(mr, c);
+        if (mv === null || mv === undefined) continue;
+        var mi = monthIndex(mv);
+        if (mi < 0) break;
+        if (filled[mi]) { warnings.push('شهر مكرر في "' + name + '": ' + mv); break; }
+        filled[mi] = 1; got++;
+        for (var f2 = 0; f2 < 7; f2++) {
+          var col = colFor[f2];
+          if (!col) continue;
+          var raw = sheet.get(mr, col);
+          var num = typeof raw === 'number' ? raw : Number(String(raw === null || raw === undefined ? '' : raw).replace(/,/g, ''));
+          if (!isFinite(num)) { warnings.push('قيمة غير رقمية في "' + name + '" شهر ' + mv + ': ' + raw); num = 0; }
+          months[mi][f2] = num;
+        }
+      }
+      if (got < 12) warnings.push('جدول "' + name + '": اتقرأ ' + got + ' شهر من 12');
+      var key = normKey(name);
+      if (seen[key]) { name = name + ' (2)'; key = normKey(name); }
+      seen[key] = 1;
+      programs.push({ name: name, months: months });
+    }
+  }
+  return { programs: programs, warnings: warnings };
+}
+function parseLayoutSheet(sheet) {
+  var warnings = [], rows = [];
+  for (var r = 1; r <= sheet.maxRow; r++) {
+    for (var c = 1; c <= sheet.maxCol; c++) {
+      var v = sheet.get(r, c);
+      if (typeof v !== 'string' || normText(v) !== 'الجهاز') continue;
+      var stage = '';
+      for (var rr = r - 1; rr >= Math.max(1, r - 3) && !stage; rr--) {
+        for (var cc = c; cc <= c + 3; cc++) {
+          var tv = sheet.get(rr, cc);
+          if (typeof tv === 'string' && normText(tv) && normText(tv) !== 'الجهاز') { stage = String(tv); break; }
+        }
+      }
+      stage = tidyStage(stage || 'بدون مرحلة');
+      for (var lr = r + 1; lr <= sheet.maxRow; lr++) {
+        var dv = sheet.get(lr, c), cv = sheet.get(lr, c + 1), av = sheet.get(lr, c + 2);
+        if (typeof cv !== 'string' || !normText(cv)) break;
+        if (normText(cv) === 'الصنف') break;
+        if (typeof dv !== 'string' || !normText(dv)) break;
+        var area = typeof av === 'number' ? av : Number(String(av === null || av === undefined ? '' : av).replace(/[,\s]/g, ''));
+        if (!isFinite(area)) break;
+        if (area <= 0) { warnings.push('الجهاز ' + dv + ' / ' + cv + ': مساحة غير صحيحة (' + av + ')'); continue; }
+        rows.push({ stage: stage, device: String(dv).replace(/\s+/g, ' ').trim(), crop: String(cv).replace(/\s+/g, ' ').trim(), area: area });
+      }
+    }
+  }
+  return { rows: rows, warnings: warnings };
+}
+function parseFarmData(sheets) {
+  var programs = [], layout = [], warnings = [], fertSheets = 0, layoutSheets = 0;
+  for (var i = 0; i < sheets.length; i++) {
+    var s = sheets[i].sheet, monthHdr = 0, devHdr = 0, it = s.cells.values(), n;
+    while (!(n = it.next()).done) {
+      var val = n.value;
+      if (typeof val !== 'string') continue;
+      var nn = normText(val);
+      if (nn === 'الشهر') monthHdr++;
+      if (nn === 'الجهاز') devHdr++;
+    }
+    if (monthHdr > 0) {
+      var pf = parseFertilizationSheet(s);
+      programs = programs.concat(pf.programs);
+      warnings = warnings.concat(pf.warnings);
+      fertSheets++;
+    }
+    if (devHdr > 0) {
+      var pl = parseLayoutSheet(s);
+      layout = layout.concat(pl.rows);
+      warnings = warnings.concat(pl.warnings);
+      layoutSheets++;
+    }
+  }
+  return {
+    programs: programs, layout: layout, warnings: warnings,
+    fertSheets: fertSheets, layoutSheets: layoutSheets,
+    hasPrograms: programs.length > 0, hasLayout: layout.length > 0
+  };
+}
+
+/* ---------- mapping guess ---------- */
+var ALIASES = [
+  ['لمون', 'ليمون يوريكا'],
+  ['صيفي_1', 'صيفي + باين ابل + سالوستيانا'],
+  ['دابل_موركت', 'دابليو موركيت']
+];
+function guessMapping(crops, programs) {
+  var out = {}, byKey = {};
+  programs.forEach(function (p) { byKey[normKey(p.name)] = p; });
+  crops.forEach(function (crop) {
+    var ck = normKey(crop), best = null, how = null;
+    if (byKey[ck]) { best = byKey[ck].name; how = 'exact'; }
+    if (!best) {
+      for (var i = 0; i < ALIASES.length; i++) {
+        if (normKey(ALIASES[i][0]) === ck && byKey[normKey(ALIASES[i][1])]) { best = byKey[normKey(ALIASES[i][1])].name; how = 'alias'; break; }
+      }
+    }
+    if (!best && ck.length >= 3) {
+      for (var j = 0; j < programs.length; j++) {
+        if (normKey(programs[j].name).indexOf(ck) >= 0) { best = programs[j].name; how = 'contains'; break; }
+      }
+    }
+    if (!best) {
+      var toks = String(crop).split(/[\s_]+/).filter(function (t) { return normKey(t).length >= 3; });
+      var bestScore = 0;
+      programs.forEach(function (p) {
+        var pk = normKey(p.name), score = 0;
+        toks.forEach(function (t) { if (pk.indexOf(normKey(t)) >= 0) score++; });
+        if (score > bestScore) { bestScore = score; best = p.name; how = 'token'; }
+      });
+      if (!bestScore) { best = null; how = null; }
+    }
+    out[crop] = { program: best, how: how };
+  });
+  return out;
+}
+
+/* ---------- model ---------- */
+function bagRound(v, step) {
+  if (!step) return v;
+  if (!v) return 0;
+  var r = Math.round(v / step) * step;
+  if (r <= 0) r = step;
+  return Math.round(r * 100) / 100;
+}
+function buildModel(state) {
+  var basis = state && state.basis === 'device' ? 'device' : 'feddan';
+  var bag = 0;
+  if (!state.rounding || state.rounding.on !== false) bag = Number((state.rounding && state.rounding.bag) || 25);
+  if (!(bag > 0)) bag = 0;
+  var programs = state.programs.map(function (p) {
+    return { name: p.name, key: normKey(p.name), months: p.months };
+  });
+  var byKey = {};
+  programs.forEach(function (p) { byKey[p.key] = p; });
+  var map = state.mapping || {};
+  var rows = state.layout.map(function (r) {
+    var ent = map[r.crop];
+    var prog = ent && ent.program ? byKey[normKey(ent.program)] : null;
+    return { stage: r.stage, device: r.device, crop: r.crop, area: r.area, factor: basis === 'device' ? 1 : r.area, program: prog || null };
+  });
+  var stageMap = {}, stages = [];
+  rows.forEach(function (r) {
+    if (!stageMap[r.stage]) {
+      stageMap[r.stage] = { name: r.stage, order: stageOrder(r.stage), area: 0, rows: [], devices: [] };
+      stages.push(stageMap[r.stage]);
+    }
+    var st = stageMap[r.stage];
+    st.area += r.area;
+    st.rows.push(r);
+  });
+  stages.sort(function (a, b) { return a.order - b.order || (a.name < b.name ? -1 : 1); });
+  var devMap = {}, devices = [];
+  rows.forEach(function (r) {
+    var k = r.stage + '|' + r.device;
+    if (!devMap[k]) {
+      devMap[k] = { name: r.device, stage: r.stage, rows: [], area: 0 };
+      devices.push(devMap[k]);
+      stageMap[r.stage].devices.push(devMap[k]);
+    }
+    devMap[k].rows.push(r);
+    devMap[k].area += r.area;
+  });
+  var cropMap = {}, crops = [];
+  rows.forEach(function (r) {
+    if (!cropMap[r.crop]) { cropMap[r.crop] = { name: r.crop, area: 0, rows: [], devices: [], program: r.program }; crops.push(cropMap[r.crop]); }
+    var cr = cropMap[r.crop];
+    cr.area += r.area;
+    cr.rows.push(r);
+    if (cr.devices.indexOf(r.device) < 0) cr.devices.push(r.device);
+    if (!cr.program && r.program) cr.program = r.program;
+  });
+  return {
+    programs: programs, programByKey: byKey, rows: rows, stages: stages, devices: devices, crops: crops, basis: basis, bag: bag,
+    split: state.split && state.split.length === 7 ? state.split : [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+    totalArea: rows.reduce(function (a, r) { return a + r.area; }, 0)
+  };
+}
+function shareFor(model, half, fi) {
+  if (half === null || half === undefined || half === 'month') return 1;
+  return half === 0 ? model.split[fi] : 1 - model.split[fi];
+}
+function lineItems(model, f) {
+  var out = [];
+  var months = (f.month === null || f.month === undefined || f.month === 'all') ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] : [f.month];
+  var ferts = (f.fert === null || f.fert === undefined || f.fert === 'all') ? [0, 1, 2, 3, 4, 5, 6] : [f.fert];
+  var halves = (f.half === null || f.half === undefined || f.half === 'month') ? [0, 1] : [Number(f.half)];
+  model.rows.forEach(function (r) {
+    if (f.stage && f.stage !== 'all' && r.stage !== f.stage) return;
+    if (f.device && f.device !== 'all' && r.device !== f.device) return;
+    if (f.crop && f.crop !== 'all' && r.crop !== f.crop) return;
+    if (!r.program) return;
+    months.forEach(function (m) {
+      halves.forEach(function (h) {
+        ferts.forEach(function (i) {
+          var raw = r.program.months[m][i] * r.factor * shareFor(model, h, i);
+          var kg = model.bag ? bagRound(raw, model.bag) : raw;
+          if (!kg && !raw) return;
+          out.push({
+            stage: r.stage, device: r.device, crop: r.crop, program: r.program.name,
+            month: m, half: h, fert: i, area: r.area, kg: kg, raw: raw
+          });
+        });
+      });
+    });
+  });
+  return out;
+}
+function sumBy(items, key) {
+  var m = new Map();
+  items.forEach(function (it) { m.set(it[key], (m.get(it[key]) || 0) + it.kg); });
+  return m;
+}
+function totals(items) {
+  var t = [0, 0, 0, 0, 0, 0, 0];
+  items.forEach(function (it) { t[it.fert] += it.kg; });
+  return t;
+}
+function periodSummary(model, month, half) {
+  var items = lineItems(model, { month: month, half: half });
+  var res = { byFert: [0,0,0,0,0,0,0], byFertRaw: [0,0,0,0,0,0,0], byStage: {}, byStageRaw: {}, byDevice: {}, byDeviceRaw: {}, total: 0, rawTotal: 0 };
+  function bump(obj, key) {
+    if (!obj[key]) obj[key] = [0,0,0,0,0,0,0];
+    return obj[key];
+  }
+  items.forEach(function (it) {
+    res.byFert[it.fert] += it.kg;
+    res.byFertRaw[it.fert] += it.raw;
+    bump(res.byStage, it.stage)[it.fert] += it.kg;
+    bump(res.byStageRaw, it.stage)[it.fert] += it.raw;
+    var dk = it.stage + '|' + it.device;
+    bump(res.byDevice, dk)[it.fert] += it.kg;
+    bump(res.byDeviceRaw, dk)[it.fert] += it.raw;
+    res.total += it.kg;
+    res.rawTotal += it.raw;
+  });
+  return res;
+}
+function yearly(model) {
+  var items = lineItems(model, { month: 'all', half: null });
+  var res = { byFert: [0,0,0,0,0,0,0], byFertRaw: [0,0,0,0,0,0,0], byStage: {}, byStageRaw: {}, byDevice: {}, byDeviceRaw: {}, byCrop: {}, byCropRaw: {}, byCropFert: {}, byCropFertRaw: {}, total: 0, rawTotal: 0 };
+  function bump(obj, key) {
+    if (!obj[key]) obj[key] = [0,0,0,0,0,0,0];
+    return obj[key];
+  }
+  items.forEach(function (it) {
+    res.byFert[it.fert] += it.kg;
+    res.byFertRaw[it.fert] += it.raw;
+    bump(res.byStage, it.stage)[it.fert] += it.kg;
+    bump(res.byStageRaw, it.stage)[it.fert] += it.raw;
+    var dk = it.stage + '|' + it.device;
+    bump(res.byDevice, dk)[it.fert] += it.kg;
+    bump(res.byDeviceRaw, dk)[it.fert] += it.raw;
+    bump(res.byCropFert, it.crop)[it.fert] += it.kg;
+    bump(res.byCropFertRaw, it.crop)[it.fert] += it.raw;
+    res.byCrop[it.crop] = (res.byCrop[it.crop] || 0) + it.kg;
+    res.byCropRaw[it.crop] = (res.byCropRaw[it.crop] || 0) + it.raw;
+    res.total += it.kg;
+    res.rawTotal += it.raw;
+  });
+  return res;
+}
+
+/* ---------- analysis / notes ---------- */
+function analyze(model, state) {
+  var notes = [];
+  model.crops.forEach(function (c) {
+    if (!c.program && c.area > 0) {
+      notes.push({ kind: 'bad', text: 'الصنف "' + c.name + '" (مساحة ' + fmtNum(c.area) + ' فدان) مش مربوط ببرنامج تسميد، فمفيش له أي سماد محسوب. اربطه من شاشة الربط.' });
+    }
+  });
+  model.programs.forEach(function (p) {
+    var zeroMonths = [], allZero = true;
+    for (var m = 0; m < 12; m++) {
+      var s = 0;
+      for (var i = 0; i < 7; i++) { s += p.months[m][i]; if (p.months[m][i]) allZero = false; }
+      if (!s) zeroMonths.push(MONTHS[m]);
+    }
+    if (allZero) notes.push({ kind: 'bad', text: 'برنامج "' + p.name + '" كله أصفار في الـ12 شهر.' });
+    else if (zeroMonths.length) notes.push({ kind: 'info', text: 'برنامج "' + p.name + '" صفر في: ' + zeroMonths.join('، ') + '.' });
+    var odd = [];
+    p.months.forEach(function (row, mi) {
+      row.forEach(function (v, fi) {
+        var txt = String(v), dot = txt.indexOf('.');
+        if (dot >= 0 && txt.length - dot - 1 > 2) odd.push(MONTHS[mi] + ' / ' + FERTS[fi].short + ' = ' + txt);
+      });
+    });
+    if (odd.length) notes.push({ kind: 'info', text: 'قيم بأكتر من رقمين عشريين في "' + p.name + '": ' + odd.slice(0, 6).join('، ') + (odd.length > 6 ? ' وغيرها' : '') });
+  });
+  var byDevice = {};
+  model.devices.forEach(function (d) { byDevice[d.name] = d; });
+  model.devices.forEach(function (d) {
+    Object.keys(byDevice).forEach(function (other) {
+      if (other !== d.name && other.indexOf(d.name) === 0 && other.length > d.name.length) {
+        var key = [d.name, other].sort().join('|');
+        if (!byDevice['#' + key]) {
+          byDevice['#' + key] = 1;
+          notes.push({ kind: 'info', text: 'الأسماء "' + d.name + '" و"' + other + '" ممكن يكونوا نفس الجهاز متقسم على أصناف. البرنامج بيحسبهم أجهزة منفصلة زي ما في الشيت.' });
+        }
+      }
+    });
+  });
+  model.stages.forEach(function (st) {
+    var sn = stageOrder(st.name);
+    var odd = st.devices.filter(function (d) {
+      var m = /م\s*(\d+)/.exec(d.name);
+      return m && parseInt(m[1], 10) !== sn;
+    });
+    if (odd.length) notes.push({ kind: 'info', text: 'مرحلة "' + st.name + '" فيها أجهزة بأسماء مراحل تانية: ' + odd.map(function (d) { return d.name; }).join('، ') + '. محسوبة على المرحلة اللي هي مكتوبة فيها.' });
+  });
+  return notes;
+}
+
+/* ---------- export ---------- */
+function crc32(u8) {
+  var table = crc32.table;
+  if (!table) {
+    table = crc32.table = new Int32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+      table[n] = c;
+    }
+  }
+  var crc = -1;
+  for (var i = 0; i < u8.length; i++) crc = (crc >>> 8) ^ table[(crc ^ u8[i]) & 0xFF];
+  return (crc ^ -1) >>> 0;
+}
+function zipStore(files) {
+  var enc = new TextEncoder(), parts = [], central = [], offset = 0;
+  files.forEach(function (f) {
+    var nameBytes = enc.encode(f.name), data = f.data, crc = crc32(data);
+    var lh = new Uint8Array(30 + nameBytes.length);
+    var dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true);
+    dv.setUint16(8, 0, true); dv.setUint16(10, 0, true); dv.setUint16(12, 0, true);
+    dv.setUint32(14, crc, true); dv.setUint32(18, data.length, true); dv.setUint32(22, data.length, true);
+    dv.setUint16(26, nameBytes.length, true); dv.setUint16(28, 0, true);
+    lh.set(nameBytes, 30);
+    parts.push(lh, data);
+    var ch = new Uint8Array(46 + nameBytes.length);
+    var cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true); cv.setUint16(10, 0, true);
+    cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+    cv.setUint16(28, nameBytes.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    ch.set(nameBytes, 46);
+    central.push(ch);
+    offset += lh.length + data.length;
+  });
+  var cdSize = central.reduce(function (a, c) { return a + c.length; }, 0);
+  var eocd = new Uint8Array(22);
+  var ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+  ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+  var total = parts.concat(central, [eocd]).reduce(function (a, p) { return a + p.length; }, 0);
+  var out = new Uint8Array(total), pos = 0;
+  parts.concat(central, [eocd]).forEach(function (p) { out.set(p, pos); pos += p.length; });
+  return out;
+}
+function colName(n) {
+  var s = '';
+  while (n > 0) { var r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+function xmlEsc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function buildXlsx(rows, sheetName, widths) {
+  var enc = new TextEncoder();
+  var sheetRows = rows.map(function (row, ri) {
+    var cells = row.map(function (v, ci) {
+      var ref = colName(ci + 1) + (ri + 1);
+      if (v === null || v === undefined || v === '') return '';
+      if (typeof v === 'number' && isFinite(v)) {
+        var num = Math.round(v * 100) / 100;
+        return '<c r="' + ref + '"><v>' + num + '</v></c>';
+      }
+      return '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEsc(v) + '</t></is></c>';
+    }).join('');
+    return '<row r="' + (ri + 1) + '">' + cells + '</row>';
+  }).join('');
+  var cols = '';
+  if (widths && widths.length) {
+    cols = '<cols>' + widths.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols>';
+  }
+  var sheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="0"/></sheetView></sheetViews>' +
+    '<sheetFormatPr defaultRowHeight="18"/>' + cols +
+    '<sheetData>' + sheetRows + '</sheetData></worksheet>';
+  var wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<sheets><sheet name="' + xmlEsc(sheetName || 'Sheet1') + '" sheetId="1" r:id="rId1"/></sheets></workbook>';
+  var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>';
+  var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>';
+  return zipStore([
+    { name: '[Content_Types].xml', data: enc.encode(ct) },
+    { name: '_rels/.rels', data: enc.encode(rootRels) },
+    { name: 'xl/workbook.xml', data: enc.encode(wb) },
+    { name: 'xl/_rels/workbook.xml.rels', data: enc.encode(wbRels) },
+    { name: 'xl/worksheets/sheet1.xml', data: enc.encode(sheetXml) }
+  ]);
+}
+function buildCsv(rows) {
+  return '\ufeff' + rows.map(function (row) {
+    return row.map(function (v) {
+      var s = v === null || v === undefined ? '' : String(v);
+      if (typeof v === 'number') s = String(Math.round(v * 100) / 100);
+      return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }).join(',');
+  }).join('\r\n');
+}
+function fmtNum(n, dec) {
+  if (n === null || n === undefined || !isFinite(n)) return '0';
+  var d = dec === undefined ? 2 : dec;
+  return Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+/* ===== CORE END ===== */
+
+return {
+  FERTS: FERTS, MONTHS: MONTHS, normText: normText, normKey: normKey, monthIndex: monthIndex,
+  readXlsx: readXlsx, parseFarmData: parseFarmData, parseFertilizationSheet: parseFertilizationSheet,
+  parseLayoutSheet: parseLayoutSheet, guessMapping: guessMapping, buildModel: buildModel,
+  lineItems: lineItems, periodSummary: periodSummary, yearly: yearly, analyze: analyze,
+  buildXlsx: buildXlsx, buildCsv: buildCsv, fmtNum: fmtNum
+};
+})();
+</script>
+<script>
+var DEFAULTS = {
+ "programs": [
+  {
+   "name": "ليمون صغير",
+   "months": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.64,
+     7.53,
+     4.03,
+     3.55,
+     1.66,
+     4.43,
+     0.8
+    ],
+    [
+     8.59,
+     9.74,
+     5.21,
+     3.44,
+     2.15,
+     5.74,
+     0.4
+    ],
+    [
+     9.83,
+     5.43,
+     4.84,
+     0.0,
+     1.49,
+     5.33,
+     0.0
+    ],
+    [
+     5.92,
+     0.0,
+     4.85,
+     0.0,
+     1.5,
+     2.67,
+     0.0
+    ],
+    [
+     5.79,
+     0.0,
+     6.15,
+     0.0,
+     0.95,
+     2.54,
+     0.0
+    ],
+    [
+     1.91,
+     3.63,
+     5.18,
+     0.0,
+     0.8,
+     1.6,
+     0.0
+    ],
+    [
+     1.68,
+     3.19,
+     4.55,
+     0.0,
+     0.7,
+     1.41,
+     0.0
+    ],
+    [
+     0.0,
+     1.99,
+     2.84,
+     0.0,
+     0.44,
+     0.43,
+     0.0
+    ],
+    [
+     0.0,
+     1.73,
+     2.47,
+     0.0,
+     0.38,
+     0.38,
+     0.0
+    ]
+   ]
+  },
+  {
+   "name": "يوسفى ميراف + مركت",
+   "months": [
+    [
+     0.0,
+     9.93,
+     7.09,
+     0.0,
+     4.38,
+     2.47,
+     0.0
+    ],
+    [
+     21.12,
+     9.83,
+     7.01,
+     0.0,
+     6.5,
+     11.58,
+     0.0
+    ],
+    [
+     26.8,
+     30.38,
+     16.26,
+     10.74,
+     6.69,
+     17.89,
+     4.0
+    ],
+    [
+     33.21,
+     37.64,
+     20.14,
+     17.74,
+     8.29,
+     22.16,
+     4.0
+    ],
+    [
+     42.97,
+     48.71,
+     26.06,
+     17.22,
+     10.73,
+     9.56,
+     2.0
+    ],
+    [
+     49.16,
+     27.13,
+     24.2,
+     0.0,
+     7.47,
+     26.63,
+     0.0
+    ],
+    [
+     29.59,
+     0.0,
+     24.26,
+     0.0,
+     7.49,
+     13.35,
+     0.0
+    ],
+    [
+     28.97,
+     0.0,
+     57.64,
+     0.0,
+     4.75,
+     12.69,
+     0.0
+    ],
+    [
+     9.56,
+     18.16,
+     48.59,
+     0.0,
+     4.0,
+     8.02,
+     0.0
+    ],
+    [
+     8.38,
+     15.93,
+     42.62,
+     0.0,
+     3.51,
+     7.04,
+     0.0
+    ],
+    [
+     0.0,
+     9.96,
+     14.21,
+     0.0,
+     2.19,
+     2.18,
+     0.0
+    ],
+    [
+     0.0,
+     8.66,
+     12.35,
+     0.0,
+     1.91,
+     1.89,
+     0.0
+    ]
+   ]
+  },
+  {
+   "name": "صيفي + باين ابل + سالوستيانا",
+   "months": [
+    [
+     0.0,
+     7.95,
+     5.67,
+     0.0,
+     3.5,
+     1.97,
+     0.0
+    ],
+    [
+     16.89,
+     7.86,
+     5.61,
+     0.0,
+     5.2,
+     9.26,
+     0.0
+    ],
+    [
+     21.44,
+     24.3,
+     13.01,
+     8.59,
+     5.35,
+     14.31,
+     3.2
+    ],
+    [
+     26.56,
+     30.11,
+     16.11,
+     14.19,
+     6.63,
+     17.73,
+     3.2
+    ],
+    [
+     34.38,
+     38.97,
+     20.85,
+     13.77,
+     8.58,
+     7.65,
+     1.6
+    ],
+    [
+     39.33,
+     21.71,
+     19.36,
+     0.0,
+     5.98,
+     21.3,
+     0.0
+    ],
+    [
+     23.67,
+     0.0,
+     19.41,
+     0.0,
+     5.99,
+     10.68,
+     0.0
+    ],
+    [
+     23.18,
+     0.0,
+     24.59,
+     0.0,
+     3.8,
+     10.15,
+     0.0
+    ],
+    [
+     7.65,
+     14.53,
+     20.73,
+     0.0,
+     3.2,
+     6.42,
+     0.0
+    ],
+    [
+     6.71,
+     12.74,
+     18.18,
+     0.0,
+     2.81,
+     5.63,
+     0.0
+    ],
+    [
+     0.0,
+     7.96,
+     11.36,
+     0.0,
+     1.75,
+     1.74,
+     0.0
+    ],
+    [
+     0.0,
+     6.93,
+     9.88,
+     0.0,
+     1.53,
+     1.51,
+     0.0
+    ]
+   ]
+  },
+  {
+   "name": "ليمون يوريكا",
+   "months": [
+    [
+     0.0,
+     9.93,
+     7.09,
+     0.0,
+     4.38,
+     2.47,
+     0.0
+    ],
+    [
+     21.12,
+     9.83,
+     7.01,
+     0.0,
+     6.5,
+     11.58,
+     0.0
+    ],
+    [
+     26.8,
+     30.38,
+     16.26,
+     10.74,
+     6.69,
+     17.89,
+     4.0
+    ],
+    [
+     33.21,
+     37.64,
+     20.14,
+     17.74,
+     8.29,
+     22.16,
+     4.0
+    ],
+    [
+     43.61455,
+     48.71,
+     26.06,
+     17.22,
+     10.73,
+     9.56,
+     2.0
+    ],
+    [
+     49.16,
+     27.13,
+     24.2,
+     0.0,
+     7.47,
+     26.63,
+     0.0
+    ],
+    [
+     29.59,
+     0.0,
+     24.26,
+     0.0,
+     7.49,
+     13.35,
+     0.0
+    ],
+    [
+     28.97,
+     0.0,
+     38.43,
+     0.0,
+     4.75,
+     12.69,
+     0.0
+    ],
+    [
+     9.56,
+     18.16,
+     32.39,
+     0.0,
+     4.0,
+     8.02,
+     0.0
+    ],
+    [
+     0.0,
+     15.93,
+     28.41,
+     0.0,
+     3.51,
+     3.48,
+     0.0
+    ],
+    [
+     0.0,
+     9.96,
+     14.21,
+     0.0,
+     2.19,
+     2.18,
+     0.0
+    ],
+    [
+     0.0,
+     8.66,
+     12.35,
+     0.0,
+     1.91,
+     1.89,
+     0.0
+    ]
+   ]
+  },
+  {
+   "name": "دابليو موركيت",
+   "months": [
+    [
+     0.0,
+     9.93,
+     7.09,
+     0.0,
+     4.38,
+     2.47,
+     0.0
+    ],
+    [
+     21.12,
+     9.83,
+     7.01,
+     0.0,
+     6.5,
+     11.58,
+     0.0
+    ],
+    [
+     36.42,
+     30.38,
+     16.26,
+     10.74,
+     10.04,
+     22.36,
+     4.0
+    ],
+    [
+     45.12,
+     37.64,
+     20.14,
+     17.74,
+     12.44,
+     27.7,
+     4.0
+    ],
+    [
+     58.39,
+     48.71,
+     26.06,
+     17.22,
+     16.09,
+     11.95,
+     2.0
+    ],
+    [
+     64.36,
+     27.13,
+     24.2,
+     0.0,
+     9.96,
+     33.29,
+     0.0
+    ],
+    [
+     45.73,
+     0.0,
+     24.26,
+     0.0,
+     7.49,
+     20.02,
+     0.0
+    ],
+    [
+     44.31,
+     0.0,
+     57.64,
+     0.0,
+     4.75,
+     19.03,
+     0.0
+    ],
+    [
+     3.09,
+     18.16,
+     48.59,
+     0.0,
+     4.0,
+     5.35,
+     0.0
+    ],
+    [
+     0.0,
+     15.93,
+     42.62,
+     0.0,
+     3.51,
+     3.48,
+     0.0
+    ],
+    [
+     0.0,
+     9.96,
+     14.21,
+     0.0,
+     2.19,
+     2.18,
+     0.0
+    ],
+    [
+     0.0,
+     8.66,
+     12.35,
+     0.0,
+     1.91,
+     1.89,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "layout": [
+  {
+   "stage": "المرحلة الأولى",
+   "device": "م1ج1",
+   "crop": "لمون",
+   "area": 90.0
+  },
+  {
+   "stage": "المرحلة الثانية",
+   "device": "م2ج1",
+   "crop": "صيفى",
+   "area": 200.0
+  },
+  {
+   "stage": "المرحلة الأولى",
+   "device": "م1ج1",
+   "crop": "صيفى",
+   "area": 100.0
+  },
+  {
+   "stage": "المرحلة الثانية",
+   "device": "م2ج2",
+   "crop": "صيفى",
+   "area": 200.0
+  },
+  {
+   "stage": "المرحلة الأولى",
+   "device": "م1ج2",
+   "crop": "صيفى",
+   "area": 200.0
+  },
+  {
+   "stage": "المرحلة الثانية",
+   "device": "م2ج3",
+   "crop": "صيفى",
+   "area": 195.0
+  },
+  {
+   "stage": "المرحلة الأولى",
+   "device": "م1ج3",
+   "crop": "لمون",
+   "area": 130.0
+  },
+  {
+   "stage": "المرحلة الأولى",
+   "device": "م1ج3",
+   "crop": "صيفى",
+   "area": 60.0
+  },
+  {
+   "stage": "المرحلة الأولى",
+   "device": "م1ج4سالوستيانا",
+   "crop": "صيفى",
+   "area": 200.0
+  },
+  {
+   "stage": "المرحلة الثالثة",
+   "device": "م3ج1",
+   "crop": "صيفى",
+   "area": 200.0
+  },
+  {
+   "stage": "مرحلة 108",
+   "device": "ج108",
+   "crop": "صيفى_1",
+   "area": 140.0
+  },
+  {
+   "stage": "المرحلة الثالثة",
+   "device": "م3ج2",
+   "crop": "صيفى",
+   "area": 90.0
+  },
+  {
+   "stage": "مرحلة 108",
+   "device": "ج108 باين ابل",
+   "crop": "صيفى_1",
+   "area": 50.0
+  },
+  {
+   "stage": "المرحلة الثالثة",
+   "device": "م3ج2",
+   "crop": "ليمون صغير",
+   "area": 100.0
+  },
+  {
+   "stage": "مرحلة 108",
+   "device": "م3ج4موركت",
+   "crop": "يوسفى",
+   "area": 212.0
+  },
+  {
+   "stage": "المرحلة الثالثة",
+   "device": "م3ج3",
+   "crop": "صيفى",
+   "area": 200.0
+  },
+  {
+   "stage": "مرحلة 108",
+   "device": "م4ج1",
+   "crop": "صيفى",
+   "area": 210.0
+  },
+  {
+   "stage": "المرحلة الرابعة",
+   "device": "م4ج2",
+   "crop": "صيفى",
+   "area": 200.0
+  },
+  {
+   "stage": "المرحلة الخامسة",
+   "device": "م5ج1",
+   "crop": "صيفى",
+   "area": 200.0
+  },
+  {
+   "stage": "المرحلة الرابعة",
+   "device": "م4ج3",
+   "crop": "صيفى",
+   "area": 200.0
+  },
+  {
+   "stage": "المرحلة الخامسة",
+   "device": "م5ج2ميراف",
+   "crop": "يوسفى",
+   "area": 100.0
+  },
+  {
+   "stage": "المرحلة الرابعة",
+   "device": "م4ج4",
+   "crop": "صيفى",
+   "area": 50.0
+  },
+  {
+   "stage": "المرحلة الخامسة",
+   "device": "م5ج2",
+   "crop": "صيفى",
+   "area": 100.0
+  },
+  {
+   "stage": "المرحلة الرابعة",
+   "device": "م4ج4باين ابل",
+   "crop": "صيفى",
+   "area": 50.0
+  },
+  {
+   "stage": "المرحلة الخامسة",
+   "device": "م5ج3",
+   "crop": "دابل_موركت",
+   "area": 150.0
+  },
+  {
+   "stage": "المرحلة الرابعة",
+   "device": "م4ج4ميراف",
+   "crop": "يوسفى",
+   "area": 110.0
+  }
+ ],
+ "source": {
+  "programs": "جدول تسميد.xlsx",
+  "layout": "تقسيمة المزرعة.xlsx"
+ }
+};
+</script>
+<script>
+var LS_KEY = 'farm-fert-v1';
+var FERTS = C.FERTS, MONTHS = C.MONTHS;
+var ZERO = [0, 0, 0, 0, 0, 0, 0];
+var S = null;
+
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function n(v, d) { return '<span class="num">' + C.fmtNum(v, d === undefined ? 2 : d) + '</span>'; }
+function cell(v) { return v ? '<span class="num">' + C.fmtNum(v) + '</span>' : '<span class="num zero">—</span>'; }
+function uniq(a) { var o = [], s = {}; a.forEach(function (x) { if (!s[x]) { s[x] = 1; o.push(x); } }); return o; }
+
+function defaultState() {
+  var now = new Date();
+  var st = {
+    v: 1,
+    tab: 'home',
+    view: 'cards',
+    month: now.getMonth(),
+    half: now.getDate() <= 15 ? 0 : 1,
+    programs: DEFAULTS.programs.map(function (p) { return { name: p.name, months: p.months.map(function (r) { return r.slice(); }) }; }),
+    layout: DEFAULTS.layout.map(function (r) { return { stage: r.stage, device: r.device, crop: r.crop, area: r.area }; }),
+    mapping: {},
+    basis: 'feddan',
+    rounding: { on: true, bag: 25 },
+    split: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+    source: { programs: 'البيانات المدمجة', layout: 'البيانات المدمجة' },
+    importedAt: null,
+    collapsed: {},
+    ask: { month: 'all', half: 'month', stage: 'all', device: 'all', crop: 'all', fert: 'all', group: 'auto' }
+  };
+  st.mapping = guessAll(st);
+  markConfirmed(st);
+  var stagesSeen = [];
+  st.layout.forEach(function (r) { if (stagesSeen.indexOf(r.stage) < 0) stagesSeen.push(r.stage); });
+  stagesSeen.slice(1).forEach(function (n) { st.collapsed[n] = 1; });
+  return st;
+}
+var CONFIRMED_CROPS = ['لمون', 'ليمون صغير', 'يوسفى', 'دابل_موركت', 'صيفى', 'صيفى_1'];
+function markConfirmed(st) {
+  Object.keys(st.mapping || {}).forEach(function (crop) {
+    var hit = CONFIRMED_CROPS.some(function (x) { return C.normKey(x) === C.normKey(crop); });
+    if (hit && st.mapping[crop] && st.mapping[crop].program) st.mapping[crop].how = 'user';
+  });
+}
+function guessAll(st) {
+  var crops = uniq(st.layout.map(function (r) { return r.crop; }));
+  var g = C.guessMapping(crops, st.programs);
+  var out = {};
+  crops.forEach(function (c) { out[c] = { program: g[c].program, how: g[c].how }; });
+  return out;
+}
+function load() {
+  var raw = null;
+  try { raw = localStorage.getItem(LS_KEY); } catch (e) { raw = null; }
+  if (!raw) return defaultState();
+  try {
+    var st = JSON.parse(raw);
+    if (!st || !Array.isArray(st.programs) || !Array.isArray(st.layout) || !st.programs.length || !st.layout.length) return defaultState();
+    var d = defaultState();
+    ['tab', 'view', 'month', 'half', 'split', 'source', 'importedAt', 'collapsed', 'ask', 'basis', 'rounding'].forEach(function (k) {
+      if (st[k] === undefined || st[k] === null) st[k] = d[k];
+    });
+    if (!st.mapping) st.mapping = {};
+    if (st.basis !== 'device') st.basis = 'feddan';
+    if (!st.rounding || typeof st.rounding !== 'object') st.rounding = { on: true, bag: 25 };
+    if (st.rounding.on !== false) st.rounding.on = true;
+    if (!(Number(st.rounding.bag) > 0)) st.rounding.bag = 25;
+    uniq(st.layout.map(function (r) { return r.crop; })).forEach(function (c) {
+      if (!st.mapping[c]) {
+        var g = C.guessMapping([c], st.programs)[c];
+        st.mapping[c] = { program: g.program, how: g.how };
+      }
+    });
+    return st;
+  } catch (e) { return defaultState(); }
+}
+function save() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { }
+}
+function model() { return C.buildModel(S); }
+
+function periodLabel() {
+  var h = S.half === null || S.half === 'all' ? 'الشهر كله' : (Number(S.half) === 0 ? '1 – 15' : '16 – آخر الشهر');
+  return MONTHS[S.month] + ' · ' + h;
+}
+function halfLabel(h) { return h === null || h === 'all' ? 'الشهر كله' : (Number(h) === 0 ? '1 – 15' : '16 – آخر الشهر'); }
+
+/* ---------------- views ---------------- */
+function periodCard() {
+  var opts = MONTHS.map(function (m, i) {
+    return '<option value="' + i + '"' + (i === S.month ? ' selected' : '') + '>' + m + '</option>';
+  }).join('');
+  var hb = function (v, label) {
+    var on = (v === 'all' && (S.half === null || S.half === 'all')) || (v !== 'all' && Number(S.half) === Number(v));
+    return '<button type="button" data-act="half" data-h="' + v + '" class="' + (on ? 'on' : '') + '">' + label + '</button>';
+  };
+  return '<div class="card">' +
+    '<div class="field"><label>الشهر</label><select data-act="month">' + opts + '</select></div>' +
+    '<div class="field mb0"><label>الفترة</label><div class="seg">' + hb(0, '1 – 15') + hb(1, '16 – آخر') + hb('all', 'الشهر كله') + '</div></div>' +
+    '</div>';
+}
+function fgrid(vals, raws, cls) {
+  return '<div class="fgrid">' + FERTS.map(function (f, i) {
+    var v = vals[i] || 0;
+    var r = raws ? (raws[i] || 0) : null;
+    var showRaw = r !== null && Math.abs(r - v) > 0.005;
+    return '<div class="fcell' + (cls ? ' ' + cls : '') + '"><span class="fl">' + f.short + '</span>' +
+      '<span class="fv' + (v ? '' : ' zero') + '"><span class="num">' + (v ? C.fmtNum(v) : '—') + '</span></span>' +
+      (showRaw ? '<span class="fr"><span class="num">' + C.fmtNum(r) + '</span></span>' : '') +
+      '</div>';
+  }).join('') + '</div>';
+}
+function totalCard(sum, M) {
+  return '<div class="card total-card">' +
+    '<div class="card-h"><span class="h">إجمالي المزرعة</span><span class="s">' + esc(periodLabel()) + '</span></div>' +
+    '<div class="grand"><span class="muted small">إجمالي كل الأسمدة</span><span class="v">' + n(sum.total, 2) + ' كجم</span></div>' +
+    fgrid(sum.byFert, sum.byFertRaw) +
+    '<div class="hint">' + C.fmtNum(M.totalArea, 0) + ' فدان · ' + M.devices.length + ' جهاز · ' + M.crops.length + ' صنف</div>' +
+    (M.bag ? '<div class="hint">الأرقام مقربة لأقرب شيكارة ' + M.bag + ' كجم · الرقم الصغير تحت كل خانة هو الأصل قبل التقريب · «الشهر كله» = مجموع الدفعتين بعد التقريب.</div>' : '') +
+    '</div>';
+}
+function devCard(d, sum) {
+  var chips = d.rows.map(function (r) {
+    return '<span class="chip' + (r.program ? '' : ' bad') + '">' + esc(r.crop) + ' ' + C.fmtNum(r.area, 0) + '</span>';
+  }).join('');
+  var vals = sum.byDevice[d.stage + '|' + d.name] || ZERO;
+  var raws = sum.byDeviceRaw[d.stage + '|' + d.name] || ZERO;
+  return '<div class="dev"><div class="dev-h"><span class="dn">' + esc(d.name) + '</span>' + chips + '</div>' + fgrid(vals, raws) + '</div>';
+}
+function viewHome(M) {
+  var sum = C.periodSummary(M, S.month, S.half);
+  var html = periodCard() + totalCard(sum, M);
+  if (S.basis === 'device') html += '<div class="banner warn">أساس الحساب حاليًا «لكل جهاز» (من غير ضرب في المساحة). غيّره من تبويب البيانات لو الأرقام لكل فدان.</div>';
+  html += '<div class="seg" style="margin-bottom:10px">' +
+    '<button type="button" data-act="view" data-v="cards" class="' + (S.view === 'cards' ? 'on' : '') + '">بطاقات</button>' +
+    '<button type="button" data-act="view" data-v="table" class="' + (S.view === 'table' ? 'on' : '') + '">جدول</button></div>';
+  if (S.view === 'table') return html + matrixTable(M, sum);
+  html += '<div class="hint" style="margin:-2px 4px 8px">دوس على اسم المرحلة تفتح أو تطوي أجهزتها.</div>';
+  M.stages.forEach(function (st) {
+    var tot = sum.byStage[st.name] || ZERO;
+    var open = !S.collapsed[st.name];
+    html += '<section class="stage"><div class="stage-h" data-act="tog" data-stage="' + esc(st.name) + '">' +
+      '<div><div class="n">' + esc(st.name) + '</div><div class="m">' + C.fmtNum(st.area, 0) + ' فدان · ' + st.devices.length + ' جهاز</div></div>' +
+      '<div class="muted" style="font-size:18px">' + (open ? '▾' : '▸') + '</div></div>';
+    if (open) {
+      html += '<div class="stage-body"><div class="stage-tot">' + fgrid(tot, sum.byStageRaw[st.name]) + '</div>' +
+        st.devices.map(function (d) { return devCard(d, sum); }).join('') + '</div>';
+    }
+    html += '</section>';
+  });
+  return html;
+}
+function matrixTable(M, sum) {
+  var head = '<tr><th class="first">الجهاز</th>' + FERTS.map(function (f) { return '<th>' + f.short + '</th>'; }).join('') + '</tr>';
+  var body = '';
+  M.stages.forEach(function (st) {
+    var stv = sum.byStage[st.name] || ZERO;
+    body += '<tr class="stage-row"><td class="first">' + esc(st.name) + '</td><td colspan="7" class="num">' + C.fmtNum(st.area, 0) + ' فدان</td></tr>';
+    st.devices.forEach(function (d) {
+      var v = sum.byDevice[d.stage + '|' + d.name] || ZERO;
+      body += '<tr><td class="first">' + esc(d.name) + '</td>' + v.map(function (x) { return '<td class="n">' + (x ? C.fmtNum(x) : '—') + '</td>'; }).join('') + '</tr>';
+    });
+    body += '<tr class="tot"><td class="first">إجمالي ' + esc(st.name) + '</td>' + stv.map(function (x) { return '<td class="n">' + (x ? C.fmtNum(x) : '—') + '</td>'; }).join('') + '</tr>';
+  });
+  body += '<tr class="tot"><td class="first">إجمالي المزرعة</td>' + sum.byFert.map(function (x) { return '<td class="n">' + (x ? C.fmtNum(x) : '—') + '</td>'; }).join('') + '</tr>';
+  return '<div class="tw"><table class="matrix" style="min-width:520px"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
+    '<div class="hint">اسحب الجدول أفقيًا لرؤية باقي الأعمدة. لو مش مرتاح، استخدم عرض «بطاقات».</div>';
+}
+function viewDevices(M) {
+  var sum = C.periodSummary(M, S.month, S.half);
+  var Y = C.yearly(M);
+  var html = '<div class="card"><div class="card-h"><span class="h">الأجهزة</span><span class="s">' + esc(periodLabel()) + '</span></div>' +
+    '<div class="hint mb0">كل جهاز بأصنافه ومساحته، واستهلاكه في الفترة المختارة وفي السنة.</div></div>';
+  M.stages.forEach(function (st) {
+    html += '<div class="sub-h" style="margin:14px 4px 6px;font-weight:700;color:#3d4a41">' + esc(st.name) + ' <span class="muted small">· ' + C.fmtNum(st.area, 0) + ' فدان</span></div>';
+    st.devices.forEach(function (d) {
+      var pk = sum.byDevice[d.stage + '|' + d.name] || ZERO;
+      var pkr = sum.byDeviceRaw[d.stage + '|' + d.name] || ZERO;
+      var yk = Y.byDevice[d.stage + '|' + d.name] || ZERO;
+      var ykr = Y.byDeviceRaw[d.stage + '|' + d.name] || ZERO;
+      var pTot = pk.reduce(function (a, b) { return a + b; }, 0);
+      var yTot = yk.reduce(function (a, b) { return a + b; }, 0);
+      var rows = d.rows.map(function (r) {
+        return '<tr><td>' + esc(r.crop) + '</td><td class="n">' + C.fmtNum(r.area, 0) + '</td><td>' + (r.program ? esc(r.program.name) : '<span class="chip bad">غير مربوط</span>') + '</td></tr>';
+      }).join('');
+      html += '<details class="dev2"><summary><span class="s1">' + esc(d.name) + '</span>' +
+        '<span class="s3">' + n(pTot, 2) + ' <span class="small muted">كجم</span></span>' +
+        '<span class="s2">' + C.fmtNum(d.area, 0) + ' فدان · ' + d.rows.length + ' صنف · السنة: ' + C.fmtNum(yTot, 2) + ' كجم</span></summary>' +
+        '<div class="body">' +
+        '<table class="plain"><thead><tr><th>الصنف</th><th>المساحة</th><th>برنامج التسميد</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<div class="sub-h">الفترة المختارة (' + esc(periodLabel()) + ') — كجم' + (M.bag ? ' · الأصل تحت الرقم' : '') + '</div>' + fgrid(pk, pkr) +
+        '<div class="sub-h">السنة كاملة — كجم' + (M.bag ? ' · الأصل تحت الرقم' : '') + '</div>' + fgrid(yk, ykr) +
+        '</div></details>';
+    });
+  });
+  return html;
+}
+function viewCrops(M) {
+  var Y = C.yearly(M);
+  var html = '<div class="card"><div class="card-h"><span class="h">الأصناف</span><span class="s">برنامج التسميد لكل فدان</span></div>' +
+    '<div class="hint mb0">أرقام البرنامج بالكيلو لكل فدان شهريًا، وإجمالي احتياج المزرعة من كل سماد في السنة.</div></div>';
+  M.programs.forEach(function (p) {
+    var area = 0, crops = [];
+    M.crops.forEach(function (c) { if (c.program && c.program.key === p.key) { area += c.area; crops.push(c.name); } });
+    var yk = ZERO.slice(), ykr = ZERO.slice();
+    M.crops.forEach(function (c) {
+      if (c.program && c.program.key === p.key && Y.byCropFert[c.name]) {
+        Y.byCropFert[c.name].forEach(function (v, i) { yk[i] += v; });
+        (Y.byCropFertRaw[c.name] || ZERO).forEach(function (v, i) { ykr[i] += v; });
+      }
+    });
+    var yTot = yk.reduce(function (a, b) { return a + b; }, 0);
+    var rows = p.months.map(function (r, mi) {
+      return '<tr><td>' + MONTHS[mi] + '</td>' + r.map(function (v) { return '<td class="n">' + (v ? C.fmtNum(v) : '—') + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    html += '<div class="card">' +
+      '<div class="card-h"><span class="h">' + esc(p.name) + '</span><span class="s">' + C.fmtNum(area, 0) + ' فدان</span></div>' +
+      '<div class="hint" style="margin-top:0">' + (crops.length ? 'مربوط بأصناف: ' + crops.map(esc).join('، ') : '<span class="chip bad">مش مربوط بأي صنف في التقسيمة</span>') + '</div>' +
+      '<div class="sub-h">احتياج المزرعة في السنة (كجم)' + (M.bag ? ' — بعد التقريب، والأصل تحته' : '') + '</div>' + fgrid(yk, ykr) +
+      '<div class="hint">إجمالي السنة: ' + n(yTot, 2) + ' كجم</div>' +
+      '<div class="sub-h">البرنامج الشهري لكل فدان (كجم/فدان)</div>' +
+      '<div><table class="matrix tight"><thead><tr><th class="first">الشهر</th>' +
+      FERTS.map(function (f) { return '<th>' + f.short + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '</div>';
+  });
+  return html;
+}
+
+/* ---------------- questions ---------------- */
+function askFilters() {
+  return {
+    month: S.ask.month === 'all' ? null : Number(S.ask.month),
+    half: S.ask.half === 'month' ? null : Number(S.ask.half),
+    stage: S.ask.stage, device: S.ask.device, crop: S.ask.crop,
+    fert: S.ask.fert === 'all' ? 'all' : Number(S.ask.fert)
+  };
+}
+function freeDims(f) {
+  var d = [];
+  if (f.fert === 'all') d.push('fert');
+  if (f.month === null) d.push('month');
+  if (f.stage === 'all') d.push('stage');
+  if (f.device === 'all') d.push('device');
+  if (f.crop === 'all') d.push('crop');
+  return d;
+}
+var DIM_LABEL = { fert: 'السماد', month: 'الشهر', stage: 'المرحلة', device: 'الجهاز', crop: 'الصنف' };
+function groupKey(dim, it) {
+  if (dim === 'fert') return it.fert;
+  if (dim === 'month') return it.month;
+  if (dim === 'stage') return it.stage;
+  if (dim === 'crop') return it.crop;
+  return it.stage + '|' + it.device;
+}
+function groupLabel(dim, k) {
+  if (dim === 'fert') return FERTS[k].name;
+  if (dim === 'month') return MONTHS[k];
+  if (dim === 'device') return String(k).split('|')[1];
+  return k;
+}
+function aggregate(items, dim) {
+  var m = new Map();
+  items.forEach(function (it) {
+    var k = groupKey(dim, it);
+    var cur = m.get(k) || { kg: 0, raw: 0 };
+    cur.kg += it.kg; cur.raw += it.raw;
+    m.set(k, cur);
+  });
+  var rows = [];
+  m.forEach(function (v, k) { rows.push({ key: k, label: groupLabel(dim, k), kg: v.kg, raw: v.raw }); });
+  if (dim === 'fert' || dim === 'month') rows.sort(function (a, b) { return a.key - b.key; });
+  else rows.sort(function (a, b) { return b.kg - a.kg; });
+  return rows;
+}
+function askView(M) {
+  var f = askFilters();
+  var items = C.lineItems(M, f);
+  var total = items.reduce(function (a, b) { return a + b.kg; }, 0);
+  var rawTotal = items.reduce(function (a, b) { return a + b.raw; }, 0);
+  var free = freeDims(f);
+  var group = S.ask.group;
+  if (group === 'auto' || free.indexOf(group) < 0) group = free[0] || 'fert';
+  var rows = aggregate(items, group);
+  var html = '<div class="card"><div class="card-h"><span class="h">اسأل عن أي كمية</span></div>' +
+    '<div class="row"><div class="field"><label>الشهر</label><select data-ask="month"><option value="all">كل السنة</option>' +
+    MONTHS.map(function (m, i) { return '<option value="' + i + '"' + (String(S.ask.month) === String(i) ? ' selected' : '') + '>' + m + '</option>'; }).join('') +
+    '</select></div><div class="field"><label>الفترة</label><select data-ask="half">' +
+    '<option value="month"' + (S.ask.half === 'month' ? ' selected' : '') + '>الشهر كله</option>' +
+    '<option value="0"' + (String(S.ask.half) === '0' ? ' selected' : '') + '>1 – 15</option>' +
+    '<option value="1"' + (String(S.ask.half) === '1' ? ' selected' : '') + '>16 – آخر الشهر</option></select></div></div>' +
+    '<div class="row"><div class="field"><label>المرحلة</label><select data-ask="stage"><option value="all">كل المراحل</option>' +
+    M.stages.map(function (s) { return '<option value="' + esc(s.name) + '"' + (S.ask.stage === s.name ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></div>' +
+    '<div class="field"><label>الصنف</label><select data-ask="crop"><option value="all">كل الأصناف</option>' +
+    M.crops.map(function (c) { return '<option value="' + esc(c.name) + '"' + (S.ask.crop === c.name ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select></div></div>' +
+    '<div class="row"><div class="field"><label>الجهاز</label><select data-ask="device"><option value="all">كل الأجهزة</option>' +
+    M.devices.filter(function (d) { return S.ask.stage === 'all' || d.stage === S.ask.stage; }).map(function (d) {
+      return '<option value="' + esc(d.name) + '"' + (S.ask.device === d.name ? ' selected' : '') + '>' + esc(d.name) + ' — ' + esc(d.stage) + '</option>';
+    }).join('') + '</select></div>' +
+    '<div class="field"><label>السماد</label><select data-ask="fert"><option value="all">كل الأسمدة</option>' +
+    FERTS.map(function (f2, i) { return '<option value="' + i + '"' + (String(S.ask.fert) === String(i) ? ' selected' : '') + '>' + f2.name + '</option>'; }).join('') + '</select></div></div>' +
+    '</div>';
+
+  html += '<div class="card total-card"><div class="card-h"><span class="h">الإجابة</span><span class="s">' + items.length + ' بند</span></div>' +
+    '<div class="grand"><span class="muted small">الإجمالي</span><span class="v">' + n(total, 2) + ' كجم</span></div>' +
+    '<div class="hint" style="margin-top:0">' + askSentence(M, f) + '</div>' +
+    (M.bag ? '<div class="hint">الأصل قبل التقريب: ' + n(rawTotal, 2) + ' كجم · التقريب لأقرب ' + M.bag + ' كجم لكل جهاز وسماد ودفعة.</div>' : '') +
+    (free.length ? '<div class="field mt12 mb0"><label>التجميع حسب</label><select data-ask="group">' +
+      (free.length > 1 ? '<option value="auto"' + (S.ask.group === 'auto' ? ' selected' : '') + '>تلقائي (' + DIM_LABEL[free[0]] + ')</option>' : '') +
+      free.map(function (d) { return '<option value="' + d + '"' + (S.ask.group === d ? ' selected' : '') + '>' + DIM_LABEL[d] + '</option>'; }).join('') +
+      '</select></div>' : '') +
+    '</div>';
+
+  html += '<div class="card"><div class="card-h"><span class="h">التفصيل حسب ' + DIM_LABEL[group] + '</span><span class="s">' + rows.length + ' صف</span></div>' +
+    '<div class="tw"><table class="plain"><thead><tr><th>' + DIM_LABEL[group] + '</th><th>كجم</th>' + (M.bag ? '<th>الأصل</th>' : '') + '<th>%</th></tr></thead><tbody>' +
+    rows.map(function (r) {
+      var pct = total ? (r.kg / total * 100) : 0;
+      return '<tr><td>' + esc(r.label) + '</td><td class="n">' + C.fmtNum(r.kg) + '</td>' +
+        (M.bag ? '<td class="n muted">' + C.fmtNum(r.raw) + '</td>' : '') +
+        '<td class="n">' + pct.toFixed(1) + '%</td></tr>';
+    }).join('') + '</tbody></table></div>' +
+    '<div class="row mt12"><button class="btn" data-act="export" data-fmt="csv">تنزيل CSV</button>' +
+    '<button class="btn primary" data-act="export" data-fmt="xlsx">تنزيل Excel</button></div>' +
+    '<div class="hint">الملف فيه الإجابة والتفصيل الكامل لكل بند (مرحلة، جهاز، صنف، شهر، سماد).</div></div>';
+  return html;
+}
+function askSentence(M, f) {
+  var parts = [];
+  parts.push(f.month === null ? 'كل شهور السنة' : MONTHS[f.month]);
+  if (f.month !== null) parts.push(halfLabel(f.half));
+  if (f.stage !== 'all') parts.push('مرحلة ' + f.stage);
+  if (f.device !== 'all') parts.push('جهاز ' + f.device);
+  if (f.crop !== 'all') parts.push('صنف ' + f.crop);
+  parts.push(f.fert === 'all' ? 'كل الأسمدة' : FERTS[f.fert].name);
+  return parts.join(' · ');
+}
+
+/* ---------------- mapping ---------------- */
+function mapView(M) {
+  var html = '<div class="card"><div class="card-h"><span class="h">ربط أصناف التقسيمة ببرامج التسميد</span></div>' +
+    '<div class="hint" style="margin-top:0">أسماء الأصناف في شيت التقسيمة مختلفة عن أسماء برامج التسميد. اختار لكل صنف البرنامج اللي بيتسمد بيه. الربط المحفوظ بيشتغل على طول.</div></div>';
+  var unmapped = M.crops.filter(function (c) { return !c.program; });
+  if (unmapped.length) {
+    html += '<div class="banner bad">في ' + unmapped.length + ' صنف مش مربوط: ' + unmapped.map(function (c) { return esc(c.name); }).join('، ') + ' — الكميات بتاعتهم مش محسوبة.</div>';
+  } else {
+    html += '<div class="banner ok">كل الأصناف مربوطة.</div>';
+  }
+  M.crops.forEach(function (c) {
+    var ent = S.mapping[c.name] || {};
+    var opts = '<option value="">— بدون (مش هيتحسب) —</option>' + M.programs.map(function (p) {
+      var sel = ent.program && C.normKey(ent.program) === p.key ? ' selected' : '';
+      return '<option value="' + esc(p.name) + '"' + sel + '>' + esc(p.name) + '</option>';
+    }).join('');
+    var badge = !c.program ? '<span class="chip bad">غير مربوط</span>' :
+      (ent.how === 'user' ? '<span class="chip ok">مؤكد</span>' :
+        ent.how === 'exact' ? '<span class="chip ok">مطابق بالاسم</span>' : '<span class="chip warn">مقترح — راجع</span>');
+    html += '<div class="card"><div class="card-h"><span class="h">' + esc(c.name) + '</span><span class="s">' + C.fmtNum(c.area, 0) + ' فدان · ' + c.devices.length + ' جهاز</span></div>' +
+      '<div class="dev-h" style="margin-bottom:8px">' + badge + '</div>' +
+      '<div class="field mb0"><label>برنامج التسميد</label><select data-map="' + esc(c.name) + '">' + opts + '</select></div>' +
+      '<div class="hint">أجهزة: ' + c.devices.slice(0, 8).map(esc).join('، ') + (c.devices.length > 8 ? ' وغيرها' : '') + '</div>' +
+      '</div>';
+  });
+  html += '<button class="btn wide" data-act="reset-map">إعادة الربط المقترح من أول وجديد</button>';
+  return html;
+}
+
+/* ---------------- data ---------------- */
+function dataView(M) {
+  var notes = C.analyze(M, S);
+  var html = '<div class="card"><div class="card-h"><span class="h">البيانات</span></div>' +
+    '<div class="kv"><span class="k">برامج التسميد</span><span class="v">' + M.programs.length + ' برامج · ' + esc(S.source.programs) + '</span></div>' +
+    '<div class="kv"><span class="k">التقسيمة</span><span class="v">' + S.layout.length + ' سطر · ' + M.devices.length + ' جهاز · ' + esc(S.source.layout) + '</span></div>' +
+    '<div class="kv"><span class="k">المراحل</span><span class="v">' + M.stages.length + '</span></div>' +
+    '<div class="kv"><span class="k">إجمالي المساحة</span><span class="v">' + C.fmtNum(M.totalArea, 0) + ' فدان</span></div>' +
+    (S.importedAt ? '<div class="kv"><span class="k">آخر استيراد</span><span class="v">' + esc(new Date(S.importedAt).toLocaleString('ar-EG')) + '</span></div>' : '') +
+    '</div>';
+
+  html += '<div class="card"><div class="card-h"><span class="h">استيراد شيتات Excel</span></div>' +
+    '<div class="hint" style="margin-top:0">اختار ملف «جدول تسميد» و«تقسيمة المزرعة» (أو أي ملف بنفس الشكل). التطبيق بيتعرف على الشيت لوحده: أي شيت فيه عمود «الشهر» وأعمدة الأسمدة يتحسب برامج تسميد، وأي شيت فيه «الجهاز / الصنف / المساحة» يتحسب تقسيمة.</div>' +
+    '<input type="file" id="fimport" data-file="import" accept=".xlsx" multiple>' +
+    '<button class="btn wide mt12" data-act="pick" data-target="fimport">اختار ملفات xlsx</button>' +
+    '<div id="impmsg"></div>' +
+    '</div>';
+
+  html += '<div class="card"><div class="card-h"><span class="h">أساس الحساب</span><span class="chip ok">مؤكد</span></div>' +
+    '<div class="field mb0"><label>أرقام جدول التسميد محسوبة لكل إيه؟</label><select data-basis>' +
+    '<option value="feddan"' + (S.basis !== 'device' ? ' selected' : '') + '>لكل فدان — الكمية × مساحة الصنف في الجهاز</option>' +
+    '<option value="device"' + (S.basis === 'device' ? ' selected' : '') + '>لكل جهاز — الكمية زي ما هي بدون ضرب</option>' +
+    '</select></div>' +
+    '<div class="hint">الأساس اللي اتفقنا عليه: الكميات في شيت التسميد لكل فدان، وكمية الجهاز = كمية الفدان × عدد أفدنة الصنف جوه الجهاز.</div>' +
+    '</div>';
+
+  html += '<div class="card"><div class="card-h"><span class="h">تقريب الكميات على الشيكارة</span>' +
+    '<span class="chip ' + (S.rounding.on ? 'ok' : '') + '">' + (S.rounding.on ? 'مفعّل' : 'موقوف') + '</span></div>' +
+    '<div class="field"><label>التقريب</label><select data-round>' +
+    '<option value="on"' + (S.rounding.on ? ' selected' : '') + '>مفعّل — لأقرب شيكارة</option>' +
+    '<option value="off"' + (!S.rounding.on ? ' selected' : '') + '>موقوف — أرقام حسابية</option></select></div>' +
+    '<div class="field mb0"><label>وزن الشيكارة (كجم)</label><input type="number" min="1" step="1" data-bag value="' + (S.rounding.bag || 25) + '"></div>' +
+    '<div class="hint">كل كمية جهاز × سماد × دفعة بتتقرب لأقرب شيكارة (' + (S.rounding.bag || 25) + ' كجم)، والكمية الصغيرة اللي أقل من نص شيكارة بتتحسب شيكارة واحدة. إجمالي المرحلة والمزرعة = مجموع أرقام الأجهزة بعد التقريب. جدول الأصناف بيفضل معدلات لكل فدان زي ما هي.</div>' +
+    '</div>';
+
+  html += '<div class="card"><div class="card-h"><span class="h">توزيع الشهر على الدفعتين</span></div>' +
+    '<div class="hint" style="margin-top:0">نسبة الدفعة الأولى (1 – 15) من كل سماد. الباقي للدفعة التانية (16 – آخر الشهر). الافتراضي 50%.</div>' +
+    FERTS.map(function (f, i) {
+      var pct = Math.round(S.split[i] * 1000) / 10;
+      var rest = Math.round((100 - pct) * 10) / 10;
+      var restTxt = rest % 1 ? C.fmtNum(rest, 1) : C.fmtNum(rest, 0);
+      return '<div class="split-row"><span class="nm">' + f.name + ' <span class="muted small">— التانية ' + restTxt + '%</span></span>' +
+        '<input type="number" min="0" max="100" step="5" value="' + pct + '" data-split="' + i + '"></div>';
+    }).join('') +
+    '<button class="btn wide mt12" data-act="split-reset">رجّع الكل 50%</button>' +
+    '</div>';
+
+  html += '<div class="card"><div class="card-h"><span class="h">ملاحظات على البيانات</span><span class="s">' + notes.length + '</span></div>' +
+    (notes.length ? '<ul class="notes">' + notes.map(function (x) { return '<li class="' + x.kind + '">' + esc(x.text) + '</li>'; }).join('') + '</ul>'
+      : '<div class="hint mb0">مفيش ملاحظات.</div>') + '</div>';
+
+  html += '<div class="card"><div class="card-h"><span class="h">نسخة احتياطية</span></div>' +
+    '<div class="row"><button class="btn" data-act="backup">تنزيل نسخة JSON</button>' +
+    '<input type="file" id="frestore" data-file="restore" accept=".json">' +
+    '<button class="btn" data-act="pick" data-target="frestore">استعادة نسخة</button></div>' +
+    '<div class="hr"></div>' +
+    '<button class="btn wide" data-act="defaults">رجّع بيانات الشيتات الأصلية</button>' +
+    '<div class="hint">ده بيمسح أي استيراد ويرجّع الأرقام اللي جوه التطبيق.</div>' +
+    '</div>';
+
+  html += '<div class="card"><div class="card-h"><span class="h">تركيب التطبيق على الموبايل</span></div>' +
+    '<div class="hint" style="margin-top:0">نزّل الملف، افتحه من «التنزيلات» بكروم (مش من معاينة Drive)، وبعد ما يفتح اختار من القائمة «إضافة إلى الشاشة الرئيسية». بعد كده بيفتح من الأيقونة زي أي تطبيق، والشغل كله أوفلاين.<br>البيانات بتتخزن على الموبايل نفسه، فالاستيراد والربط بيفضلوا محفوظين.</div>' +
+    '</div>';
+  return html;
+}
+
+/* ---------------- export ---------------- */
+function askExportRows(M) {
+  var f = askFilters();
+  var items = C.lineItems(M, f);
+  var total = items.reduce(function (a, b) { return a + b.kg; }, 0);
+  var rawTotal = items.reduce(function (a, b) { return a + b.raw; }, 0);
+  var free = freeDims(f);
+  var group = S.ask.group;
+  if (group === 'auto' || free.indexOf(group) < 0) group = free[0] || 'fert';
+  var rows = aggregate(items, group);
+  var out = [];
+  out.push(['تسميد المزرعة — إجابة']);
+  out.push(['السؤال', askSentence(M, f)]);
+  out.push(['الإجمالي بعد التقريب (كجم)', Math.round(total * 100) / 100]);
+  out.push(['الإجمالي قبل التقريب (كجم)', Math.round(rawTotal * 100) / 100]);
+  out.push(['وزن الشيكارة (كجم)', M.bag || 'بدون تقريب']);
+  out.push([]);
+  out.push(['التفصيل حسب ' + DIM_LABEL[group], 'كجم بعد التقريب', 'كجم قبل التقريب', '%']);
+  rows.forEach(function (r) {
+    out.push([r.label, Math.round(r.kg * 100) / 100, Math.round(r.raw * 100) / 100, total ? Math.round(r.kg / total * 1000) / 10 : 0]);
+  });
+  out.push([]);
+  out.push(['التفصيل الكامل']);
+  out.push(['المرحلة', 'الجهاز', 'الصنف', 'برنامج التسميد', 'الشهر', 'الدفعة', 'السماد', 'المساحة (فدان)', 'كجم بعد التقريب', 'كجم قبل التقريب']);
+  items.forEach(function (it) {
+    out.push([it.stage, it.device, it.crop, it.program, MONTHS[it.month], it.half === 0 ? '1-15' : '16-آخر', FERTS[it.fert].name, it.area,
+      Math.round(it.kg * 100) / 100, Math.round(it.raw * 100) / 100]);
+  });
+  return { rows: out, total: total, group: group, count: items.length, f: f };
+}
+function doExport(fmt) {
+  var M = model();
+  var r = askExportRows(M);
+  var base = 'تسميد-' + (r.f.month === null ? 'السنة' : MONTHS[r.f.month]) + '-' + (r.f.month === null ? '' : halfLabel(r.f.half).replace(/[^\d\u0600-\u06FF]+/g, '-')) + '-' + Date.now().toString().slice(-4);
+  if (fmt === 'csv') {
+    download(base + '.csv', new Blob([C.buildCsv(r.rows)], { type: 'text/csv;charset=utf-8' }));
+  } else {
+    var bytes = C.buildXlsx(r.rows, 'الإجابة', [22, 16, 18, 28, 10, 12, 16, 14, 16, 16]);
+    download(base + '.xlsx', new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  }
+}
+function download(name, blob) {
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); if (a.parentNode) a.parentNode.removeChild(a); }, 2000);
+}
+
+/* ---------------- import ---------------- */
+var importing = false;
+async function importFiles(files) {
+  if (importing) return;
+  importing = true;
+  try { await importFilesInner(files); } finally { importing = false; }
+}
+async function importFilesInner(files) {
+  var msg = document.getElementById('impmsg');
+  function say(cls, txt) { if (msg) msg.innerHTML = '<div class="banner ' + cls + '" style="margin-top:10px">' + txt + '</div>'; }
+  if (!files || !files.length) return;
+  say('ok', 'بيقرا الملفات…');
+  var progs = [], layout = [], warns = [], namesP = [], namesL = [], errs = [];
+  for (var i = 0; i < files.length; i++) {
+    try {
+      var buf = new Uint8Array(await files[i].arrayBuffer());
+      var sheets = await C.readXlsx(buf);
+      var parsed = C.parseFarmData(sheets);
+      if (parsed.hasPrograms) { progs = progs.concat(parsed.programs); namesP.push(files[i].name); }
+      if (parsed.hasLayout) { layout = layout.concat(parsed.layout); namesL.push(files[i].name); }
+      if (!parsed.hasPrograms && !parsed.hasLayout) errs.push(files[i].name + ': مفيش فيه جدول تسميد ولا تقسيمة');
+      warns = warns.concat(parsed.warnings);
+    } catch (e) {
+      errs.push(files[i].name + ': ' + (e && e.message ? e.message : 'خطأ في القراءة'));
+    }
+  }
+  if (progs.length) { S.programs = progs; S.source.programs = namesP.join('، '); }
+  if (layout.length) { S.layout = layout; S.source.layout = namesL.join('، '); }
+  if (!progs.length && !layout.length) { say('bad', 'مفيش حاجة اتقرأت: ' + esc(errs.join(' · '))); return; }
+  var oldMap = S.mapping || {};
+  var fresh = guessAll(S);
+  var mapping = {};
+  Object.keys(fresh).forEach(function (c) { mapping[c] = oldMap[c] && oldMap[c].program ? oldMap[c] : fresh[c]; });
+  S.mapping = mapping;
+  markConfirmed(S);
+  S.importedAt = Date.now();
+  save(); render();
+  var msg2 = document.getElementById('impmsg');
+  if (msg2) {
+    msg2.innerHTML = '<div class="banner ok" style="margin-top:10px">تم الاستيراد: ' + progs.length + ' برنامج تسميد، ' + layout.length + ' سطر تقسيمة' +
+      (errs.length ? '<br><b>مشاكل:</b> ' + esc(errs.join(' · ')) : '') +
+      (warns.length ? '<br><b>ملاحظات:</b> ' + esc(warns.slice(0, 6).join(' · ')) : '') + '</div>';
+  }
+}
+
+/* ---------------- render & events ---------------- */
+function render() {
+  var M = model();
+  var v = document.getElementById('view');
+  var html = '';
+  if (S.tab === 'home') html = viewHome(M);
+  else if (S.tab === 'devices') html = viewDevices(M);
+  else if (S.tab === 'crops') html = viewCrops(M);
+  else if (S.tab === 'ask') html = askView(M);
+  else if (S.tab === 'map') html = mapView(M);
+  else html = dataView(M);
+  v.innerHTML = html;
+  document.getElementById('hchip').textContent = periodLabel();
+  var tabs = document.querySelectorAll('nav.tabbar button');
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-tab') === S.tab);
+}
+function onClick(e) {
+  var t = e.target.closest('[data-act]');
+  if (!t) return;
+  var act = t.getAttribute('data-act');
+  if (act === 'tab') { S.tab = t.getAttribute('data-tab'); save(); render(); window.scrollTo(0, 0); }
+  else if (act === 'view') { S.view = t.getAttribute('data-v'); save(); render(); }
+  else if (act === 'half') { var h = t.getAttribute('data-h'); S.half = h === 'all' ? null : Number(h); save(); render(); }
+  else if (act === 'tog') {
+    var st = t.getAttribute('data-stage');
+    if (S.collapsed[st]) delete S.collapsed[st]; else S.collapsed[st] = 1;
+    save(); render();
+  }
+  else if (act === 'pick') { var inp = document.getElementById(t.getAttribute('data-target')); if (inp) inp.click(); }
+  else if (act === 'export') { doExport(t.getAttribute('data-fmt')); }
+  else if (act === 'reset-map') { S.mapping = guessAll(S); save(); render(); }
+  else if (act === 'split-reset') { S.split = [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]; save(); render(); }
+  else if (act === 'defaults') {
+    if (confirm('ترجّع بيانات الشيتات الأصلية وتمسح أي استيراد؟')) {
+      var keep = { tab: S.tab, month: S.month, half: S.half };
+      S = defaultState(); S.tab = keep.tab; S.month = keep.month; S.half = keep.half;
+      save(); render();
+    }
+  }
+  else if (act === 'backup') {
+    download('farm-backup-' + new Date().toISOString().slice(0, 10) + '.json', new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }));
+  }
+}
+async function onChange(e) {
+  var t = e.target;
+  if (t.getAttribute('data-act') === 'month') { S.month = Number(t.value); save(); render(); return; }
+  var ask = t.getAttribute('data-ask');
+  if (ask) {
+    S.ask[ask] = t.value;
+    if (ask === 'stage') S.ask.device = 'all';
+    if (ask === 'group') S.ask.group = t.value;
+    save(); render(); return;
+  }
+  var mp = t.getAttribute('data-map');
+  if (mp) {
+    var cur = S.mapping[mp] || {};
+    S.mapping[mp] = { program: t.value || null, how: t.value ? (cur.program === t.value ? cur.how : 'manual') : null };
+    save(); render(); return;
+  }
+  if (t.hasAttribute('data-round')) { S.rounding.on = t.value !== 'off'; save(); render(); return; }
+  if (t.hasAttribute('data-bag')) {
+    var bag = Number(t.value);
+    if (!isFinite(bag) || bag < 1) bag = 25;
+    S.rounding.bag = Math.round(bag);
+    save(); render(); return;
+  }
+  if (t.hasAttribute('data-basis')) { S.basis = t.value === 'device' ? 'device' : 'feddan'; save(); render(); return; }
+  var sp = t.getAttribute('data-split');
+  if (sp !== null) {
+    var val = Number(t.value);
+    if (!isFinite(val)) val = 50;
+    val = Math.max(0, Math.min(100, val));
+    S.split[Number(sp)] = val / 100;
+    save(); render(); return;
+  }
+  var f = t.getAttribute('data-file');
+  if (f === 'import') { await importFiles(t.files); return; }
+  if (f === 'restore') {
+    var file = t.files && t.files[0];
+    if (!file) return;
+    try {
+      var txt = await file.text();
+      var st = JSON.parse(txt);
+      if (!st.programs || !st.layout) throw new Error('ملف النسخة مش فيه بيانات');
+      S = st; if (!S.ask) S.ask = defaultState().ask; if (!S.split) S.split = [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5];
+      save(); render();
+    } catch (e) { alert('النسخة مش صالحة: ' + e.message); }
+  }
+}
+document.addEventListener('DOMContentLoaded', function () {
+  S = load();
+  document.addEventListener('click', onClick);
+  document.addEventListener('change', onChange);
+  render();
+});
+
+</script>
+</body>
+</html>
